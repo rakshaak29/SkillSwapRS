@@ -504,7 +504,11 @@ const SessionPage = () => {
               <video
                 ref={remoteVideoRef}
                 autoPlay
+                muted
                 playsInline
+                onLoadedMetadata={() => {
+                  remoteVideoRef.current?.play().catch(() => {});
+                }}
                 style={{ width: '100%', minHeight: 240, background: 'var(--bg-secondary)', borderRadius: 12, objectFit: 'cover' }}
               />
             </div>
